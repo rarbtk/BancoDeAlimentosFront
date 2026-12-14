@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import LoginContainer from "../containers/LoginContainer";
 import DashboardContainer from "../containers/DashboardContainer";
@@ -11,8 +11,19 @@ import DeliveriesContainer from "../containers/DeliveriesContainer";
 import HomeContainer from "../containers/HomeContainer";
 
 
+function StockRoute() {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    return <Navigate to="/Login" replace />;
+  }
+
+  return <StockContainer token={token} />;
+}
 
 function AppRoutes() {
+    
+
   return (
     <BrowserRouter>
       <Routes>
@@ -24,7 +35,7 @@ function AppRoutes() {
         <Route path="/Organizations" element={<OrganizationsContainer />} />
         <Route path="/deliveries" element={<DeliveriesContainer />} />
         <Route path="/campaigns" element={<CampaignsContainer />} />
-        <Route path="/stock" element={<StockContainer />} />
+        <Route path="/stock" element={<StockRoute />} />
       </Routes>
     </BrowserRouter>
   );

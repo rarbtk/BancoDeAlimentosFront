@@ -34,17 +34,18 @@ function LoginComponent({
     >
       <Card sx={{ width: 400, padding: 2 }}>
         <CardContent>
-          <Typography 
-            variant="h4"
-            component="h1"
-            textAlign="center"
-            gutterBottom  >
+          <Typography
+        variant="h4"
+      component="h1"
+        align="center"
+        gutterBottom
+              > 
             Banco de Alimentos
           </Typography>
 
           <Typography
             variant="body1"
-            textAlign="center"
+            align="center"
             color="text.secondary"
             sx={{ mb: 3 }}
           >

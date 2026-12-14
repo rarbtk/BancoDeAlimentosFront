@@ -36,7 +36,7 @@ function HomeComponent() {
           >
             <Typography
               variant="h6"
-              fontWeight="bold"
+              sx={{ fontWeight: "bold" }}
             >
               Banco de Alimentos
             </Typography>
@@ -77,12 +77,11 @@ function HomeComponent() {
         }}
       >
         <Container maxWidth="lg">
-          <Grid container spacing={5} alignItems="center">
-
+          <Grid container spacing={5}  sx={{ alignItems: "center" }}>
             <Grid size={{ xs: 12, md: 7 }}>
               <Typography
                 variant="h2"
-                fontWeight="bold"
+                sx={{ fontWeight: "bold" }}
                 gutterBottom
               >
                 Rescatamos alimentos.
@@ -132,9 +131,8 @@ function HomeComponent() {
         <Container maxWidth="lg">
           <Typography
             variant="h3"
-            textAlign="center"
-            fontWeight="bold"
-            sx={{ mb: 5 }}
+            align="center"
+            sx={{ mb: 5, fontWeight: "bold" }}
           >
             Nuestro impacto
           </Typography>
@@ -146,7 +144,7 @@ function HomeComponent() {
                 <CardContent>
                   <Typography
                     variant="h3"
-                    fontWeight="bold"
+                    sx={{ fontWeight: "bold" }}
                     color="primary"
                   >
                     12.500 kg
@@ -164,7 +162,7 @@ function HomeComponent() {
                 <CardContent>
                   <Typography
                     variant="h3"
-                    fontWeight="bold"
+                    sx={{ fontWeight: "bold" }}
                     color="primary"
                   >
                     35
@@ -182,7 +180,7 @@ function HomeComponent() {
                 <CardContent>
                   <Typography
                     variant="h3"
-                    fontWeight="bold"
+                    sx={{ fontWeight: "bold" }}
                     color="primary"
                   >
                     4.800
@@ -211,9 +209,8 @@ function HomeComponent() {
 
           <Typography
             variant="h3"
-            textAlign="center"
-            fontWeight="bold"
-            sx={{ mb: 5 }}
+            align="center"
+            sx={{ mb: 5, fontWeight: "bold" }}
           >
             ¿Cómo funciona?
           </Typography>
@@ -225,7 +222,7 @@ function HomeComponent() {
                 <CardContent>
                   <Typography
                     variant="h5"
-                    fontWeight="bold"
+                    sx={{ fontWeight: "bold" }}
                     gutterBottom
                   >
                     1. Donación
@@ -244,8 +241,8 @@ function HomeComponent() {
                 <CardContent>
                   <Typography
                     variant="h5"
-                    fontWeight="bold"
-                    gutterBottom
+                    sx={{ fontWeight: "bold" }}
+                    gutterBottom  
                   >
                     2. Clasificación
                   </Typography>
@@ -263,7 +260,7 @@ function HomeComponent() {
                 <CardContent>
                   <Typography
                     variant="h5"
-                    fontWeight="bold"
+                    sx={{ fontWeight: "bold" }}
                     gutterBottom
                   >
                     3. Entrega
@@ -294,14 +291,14 @@ function HomeComponent() {
 
           <Typography
             variant="h3"
-            textAlign="center"
-            fontWeight="bold"
+            align="center"
+            sx={{ fontWeight: "bold" }}
           >
             Campañas activas
           </Typography>
 
           <Typography
-            textAlign="center"
+            align="center"
             color="text.secondary"
             sx={{ mt: 1, mb: 5 }}
           >
@@ -315,7 +312,7 @@ function HomeComponent() {
                 <CardContent>
                   <Typography
                     variant="h5"
-                    fontWeight="bold"
+                    sx={{ fontWeight: "bold" }}
                     gutterBottom
                   >
                     Colecta de Alimentos 2026
@@ -341,7 +338,7 @@ function HomeComponent() {
                 <CardContent>
                   <Typography
                     variant="h5"
-                    fontWeight="bold"
+                    sx={{ fontWeight: "bold" }}
                     gutterBottom
                   >
                     Navidad Solidaria
@@ -380,9 +377,9 @@ function HomeComponent() {
 
           <Typography
             variant="h3"
-            fontWeight="bold"
+            sx={{ fontWeight: "bold" }}
             gutterBottom
-          >
+          > 
             Cada alimento cuenta
           </Typography>
 
@@ -428,7 +425,9 @@ function HomeComponent() {
         <Container maxWidth="lg">
 
           <Typography         variant="h6"
-            fontWeight="bold" >
+            sx={{ fontWeight: "bold" }}
+            
+            >
             Banco de Alimentos
           </Typography>
 

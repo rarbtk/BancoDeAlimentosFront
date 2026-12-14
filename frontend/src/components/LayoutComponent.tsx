@@ -1,5 +1,6 @@
 import {
   Box,
+  Button,
   Divider,
   Drawer,
   List,
@@ -8,6 +9,8 @@ import {
   ListItemText,
   Typography,
 } from "@mui/material";
+
+
 import {type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -19,6 +22,12 @@ function LayoutComponent({ children }: LayoutComponentProps) {
   const navigate = useNavigate();
   const location = useLocation();
 
+const handleLogout = () => {
+  localStorage.removeItem("token");
+
+  navigate("/Login", { replace: true });
+};
+  
   const menuItems = [
     { text: "Dashboard", path: "/dashboard" },
     { text: "Donantes", path: "/donors" },
@@ -43,8 +52,7 @@ function LayoutComponent({ children }: LayoutComponentProps) {
         }}
       >
         <Box sx={{ p: 2 }}>
-          <Typography variant="h6" fontWeight="bold">
-            Banco de Alimentos
+          <Typography variant="h6" sx={{ fontWeight: "bold" }}>            Banco de Alimentos
           </Typography>
         </Box>
 
@@ -62,6 +70,14 @@ function LayoutComponent({ children }: LayoutComponentProps) {
             </ListItem>
           ))}
         </List>
+          <Button
+  variant="outlined"
+  color="error"
+  fullWidth
+  onClick={handleLogout}
+>
+  Cerrar sesión
+</Button>
       </Drawer>
 
       <Box
@@ -74,7 +90,10 @@ function LayoutComponent({ children }: LayoutComponentProps) {
       >
         {children}
       </Box>
+    
+    
     </Box>
+    
   );
 }
 
