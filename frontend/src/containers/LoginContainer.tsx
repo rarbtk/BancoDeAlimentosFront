@@ -29,8 +29,7 @@ function LoginContainer() {
       }
 
       // Guardamos temporalmente el JWT para esta demo
-      localStorage.setItem("token", response.token);
-
+        AuthService.saveSession(response);
       setPassword("");
 
       // Vamos directamente al inventario para probarlo

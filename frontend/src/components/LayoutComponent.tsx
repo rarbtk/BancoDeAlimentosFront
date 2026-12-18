@@ -13,6 +13,7 @@ import {
 
 import {type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { AuthService } from "../services/auth.service";
 
 type LayoutComponentProps = {
   children: ReactNode;
@@ -23,11 +24,10 @@ function LayoutComponent({ children }: LayoutComponentProps) {
   const location = useLocation();
 
 const handleLogout = () => {
-  localStorage.removeItem("token");
+  AuthService.logout();
 
   navigate("/Login", { replace: true });
 };
-  
   const menuItems = [
     { text: "Dashboard", path: "/dashboard" },
     { text: "Donantes", path: "/donors" },

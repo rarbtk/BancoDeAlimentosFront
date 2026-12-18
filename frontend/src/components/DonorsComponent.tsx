@@ -21,25 +21,26 @@ import {
 } from "@mui/material";
 
 import LayoutComponent from "./LayoutComponent";
-import type { Donor } from "../types/Donor";
+import type { IDonor } from "../services/donors.service";
+
 
 type DonorsComponentProps = {
-  donors: Donor[];
+  donors: IDonor[];
 
   open: boolean;
   isEditing: boolean;
   deleteOpen: boolean;
-
+  address: string; 
   name: string;
   email: string;
   phone: string;
-  type: "Empresa" | "Particular";
+  type: "company" | "individual";
 
   onOpen: () => void;
   onClose: () => void;
   onSave: () => void;
 
-  onEdit: (donor: Donor) => void;
+  onEdit: (donor: IDonor) => void;
 
   onOpenDelete: (id: string) => void;
   onCloseDelete: () => void;
@@ -48,7 +49,8 @@ type DonorsComponentProps = {
   setName: (value: string) => void;
   setEmail: (value: string) => void;
   setPhone: (value: string) => void;
-  setType: (value: "Empresa" | "Particular") => void;
+  setAddress: (value: string) => void;
+  setType: (value: "company" | "individual") => void;
 };
 
 function DonorsComponent({
@@ -58,6 +60,7 @@ function DonorsComponent({
   name,
   email,
   phone,
+  address,
   type,
   onOpen,
   onClose,
@@ -70,6 +73,7 @@ function DonorsComponent({
   setName,
   setEmail,
   setPhone,
+  setAddress,
   setType,
 }: DonorsComponentProps) {
   return (
@@ -105,10 +109,11 @@ function DonorsComponent({
 
           <TableBody>
             {donors.map((donor) => (
-              <TableRow key={donor.id}>
+              <TableRow key={donor._id}>
                 <TableCell>{donor.name}</TableCell>
-                <TableCell>{donor.type}</TableCell>
+                <TableCell>{donor.type === "company" ? "Empresa" : "Particular"}</TableCell>
                 <TableCell>{donor.email}</TableCell>
+                <TableCell>{donor.address}</TableCell>
                 <TableCell>{donor.phone}</TableCell>
 
                 <TableCell>
@@ -125,7 +130,7 @@ function DonorsComponent({
                     variant="outlined"
                     color="error"
                     size="small"
-                    onClick={() => onOpenDelete(donor.id)}
+                    onClick={() => onOpenDelete(donor._id)}
                   >
                     Eliminar
                   </Button>
@@ -176,6 +181,13 @@ function DonorsComponent({
               fullWidth
             />
 
+             <TextField
+              label="Dirección"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              fullWidth
+            />
+
             <FormControl fullWidth>
               <InputLabel>Tipo</InputLabel>
 
@@ -184,15 +196,15 @@ function DonorsComponent({
                 label="Tipo"
                 onChange={(e) =>
                   setType(
-                    e.target.value as "Empresa" | "Particular"
+                    e.target.value as "company" | "individual"
                   )
                 }
               >
-                <MenuItem value="Particular">
-                  Particular
+                <MenuItem value="individual">
+                  Individuo
                 </MenuItem>
 
-                <MenuItem value="Empresa">
+                <MenuItem value="company">
                   Empresa
                 </MenuItem>
               </Select>
