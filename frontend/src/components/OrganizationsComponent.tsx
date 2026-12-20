@@ -14,13 +14,15 @@ import {
   TableRow,
   TextField,
   Typography,
+  Switch,
+  FormControlLabel
 } from "@mui/material";
 
 import LayoutComponent from "./LayoutComponent";
-import type { Organization } from "../types/Organization";
+import type { IOrganization } from "../services/organizations.service";
 
 type OrganizationsComponentProps = {
-  organizations: Organization[];
+  organizations: IOrganization[];
 
   open: boolean;
   isEditing: boolean;
@@ -29,12 +31,15 @@ type OrganizationsComponentProps = {
   name: string;
   address: string;
   peopleCount: string;
+  phone: string;
+  email: string;
+  active: boolean;  
 
   onOpen: () => void;
   onClose: () => void;
   onSave: () => void;
 
-  onEdit: (organization: Organization) => void;
+  onEdit: (organization: IOrganization) => void;
 
   onOpenDelete: (id: string) => void;
   onCloseDelete: () => void;
@@ -43,6 +48,10 @@ type OrganizationsComponentProps = {
   setName: (value: string) => void;
   setAddress: (value: string) => void;
   setPeopleCount: (value: string) => void;
+  setPhone: (value: string) => void;
+  setEmail: (value: string) => void;
+  setActive: (value: boolean) => void;
+
 };
 
 function OrganizationsComponent({
@@ -53,6 +62,9 @@ function OrganizationsComponent({
   name,
   address,
   peopleCount,
+  phone,
+  email,
+  active,
   onOpen,
   onClose,
   onSave,
@@ -63,6 +75,10 @@ function OrganizationsComponent({
   setName,
   setAddress,
   setPeopleCount,
+  setPhone,
+  setEmail,
+  setActive
+
 }: OrganizationsComponentProps) {
   return (
     <LayoutComponent>
@@ -90,16 +106,24 @@ function OrganizationsComponent({
               <TableCell>Nombre</TableCell>
               <TableCell>Dirección</TableCell>
               <TableCell>Personas asistidas</TableCell>
+              <TableCell>Teléfono</TableCell>
+              <TableCell>Correo electrónico</TableCell>
+              <TableCell>Estado</TableCell>
               <TableCell>Acciones</TableCell>
             </TableRow>
           </TableHead>
 
           <TableBody>
             {organizations.map((organization) => (
-              <TableRow key={organization.id}>
+              <TableRow key={organization._id}>
                 <TableCell>{organization.name}</TableCell>
                 <TableCell>{organization.address}</TableCell>
                 <TableCell>{organization.peopleCount}</TableCell>
+                <TableCell>{organization.phone}</TableCell>
+                <TableCell>{organization.email}</TableCell>
+                <TableCell>{organization.active ? "Activa" : "Inactiva"}</TableCell>
+
+
 
                 <TableCell>
                   <Button
@@ -115,7 +139,7 @@ function OrganizationsComponent({
                     variant="outlined"
                     color="error"
                     size="small"
-                    onClick={() => onOpenDelete(organization.id)}
+                    onClick={() => onOpenDelete(organization._id)}
                   >
                     Eliminar
                   </Button>
@@ -168,6 +192,33 @@ function OrganizationsComponent({
               onChange={(e) => setPeopleCount(e.target.value)}
               fullWidth
             />
+
+            <TextField
+              label="Numero de teléfono"
+              type="string"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              fullWidth
+            />
+
+            <TextField
+              label="Correo electrónico"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              fullWidth
+            />
+
+            <FormControlLabel
+              control={
+                <Switch
+                  checked={active}
+                  onChange={(e) => setActive(e.target.checked)}
+                />
+              }
+              label={active ? "Activo" : "Inactivo"}
+            />
+
           </Box>
         </DialogContent>
 

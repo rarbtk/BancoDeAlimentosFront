@@ -35,6 +35,7 @@ type DonorsComponentProps = {
   email: string;
   phone: string;
   type: "company" | "individual";
+  active: boolean;
 
   onOpen: () => void;
   onClose: () => void;
@@ -51,6 +52,7 @@ type DonorsComponentProps = {
   setPhone: (value: string) => void;
   setAddress: (value: string) => void;
   setType: (value: "company" | "individual") => void;
+  setActive: (value: boolean) => void;
 };
 
 function DonorsComponent({
@@ -62,6 +64,7 @@ function DonorsComponent({
   phone,
   address,
   type,
+  active,
   onOpen,
   onClose,
   onSave,
@@ -75,6 +78,7 @@ function DonorsComponent({
   setPhone,
   setAddress,
   setType,
+  setActive
 }: DonorsComponentProps) {
   return (
     <LayoutComponent>
@@ -102,8 +106,9 @@ function DonorsComponent({
               <TableCell>Nombre</TableCell>
               <TableCell>Tipo</TableCell>
               <TableCell>Email</TableCell>
-              <TableCell>Teléfono</TableCell>
-              <TableCell>Acciones</TableCell>
+              <TableCell>Dirección</TableCell>
+              <TableCell>Telefono</TableCell>
+              <TableCell>Estado</TableCell>
             </TableRow>
           </TableHead>
 
@@ -114,7 +119,8 @@ function DonorsComponent({
                 <TableCell>{donor.type === "company" ? "Empresa" : "Particular"}</TableCell>
                 <TableCell>{donor.email}</TableCell>
                 <TableCell>{donor.address}</TableCell>
-                <TableCell>{donor.phone}</TableCell>
+                <TableCell>{donor.phone} </TableCell>
+                <TableCell>{donor.active ? "Activo" : "Inactivo"}</TableCell>
 
                 <TableCell>
                   <Button
@@ -206,6 +212,25 @@ function DonorsComponent({
 
                 <MenuItem value="company">
                   Empresa
+                </MenuItem>
+              </Select>
+
+
+            </FormControl>
+            <FormControl fullWidth>
+              <InputLabel>Estado</InputLabel>
+               <Select
+                value={active ? "true" : "false"}
+                label="Estado"
+                onChange={(e) =>
+                setActive(e.target.value === "true")}
+                >
+                <MenuItem value={"true"}>
+                  Activo
+                </MenuItem>
+
+                <MenuItem value={"false"}>
+                  Inactivo
                 </MenuItem>
               </Select>
             </FormControl>

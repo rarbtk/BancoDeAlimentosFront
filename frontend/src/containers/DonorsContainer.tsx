@@ -19,6 +19,7 @@ function DonorsContainer() {
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
   const [type, setType] = useState<"company" | "individual">("individual");
+  const [active, setActive] = useState<boolean>(true);
 
 //El arreglo de dependencias vacío [] indica que queremos ejecutar la consulta cuando se monta el componente.
   const loadDonors = async (): Promise<void> => {
@@ -118,6 +119,7 @@ const handleAddDonor = async (): Promise<void> => {
   setPhone(donor.phone);
   setAddress(donor.address ?? "");
   setType(donor.type );
+  setActive(donor.active);
   setOpen(true);
 };
 
@@ -142,6 +144,7 @@ const handleUpdateDonor = async (): Promise<void> => {
       phone: phone.trim(),
       address: address.trim(),
       type,
+      active
     };
 
     await DonorsService.edit(
@@ -217,6 +220,7 @@ const handleConfirmDelete = async (): Promise<void> => {
       phone={phone}
       address={address}
       type={type}
+      active={active}
       onOpen={handleOpen}
       onClose={handleClose}
       onSave={editingId ? handleUpdateDonor : handleAddDonor}
@@ -227,8 +231,9 @@ const handleConfirmDelete = async (): Promise<void> => {
       setName={setName}
       setEmail={setEmail}
       setPhone={setPhone}
-       setAddress={setAddress}
+      setAddress={setAddress}
       setType={setType}
+      setActive={setActive}
     />
   );
 }
