@@ -21,31 +21,32 @@ import {
 } from "@mui/material";
 
 import LayoutComponent from "./LayoutComponent";
-import type { Donation } from "../types/Donation";
+import type { IDonor } from "../services/donors.service";
+import type {IDonations} from "../services/donations.service";
+
 
 type DonorOption = {
-  id: string;
+  _id: string;
   name: string;
 };
 
 type DonationsComponentProps = {
-  donations: Donation[];
-  donors: DonorOption[];
-
+  donations: IDonations[];
+  donors: IDonor[];
   open: boolean;
   isEditing: boolean;
   deleteOpen: boolean;
-
   donorId: string;
   product: string;
   quantity: string;
   expirationDate: string;
+  status: "available" | "delivered" | "pending";
 
   onOpen: () => void;
   onClose: () => void;
   onSave: () => void;
 
-  onEdit: (donation: Donation) => void;
+  onEdit: (donation: IDonations) => void;
   onOpenDelete: (id: string) => void;
   onCloseDelete: () => void;
   onConfirmDelete: () => void;
@@ -54,6 +55,7 @@ type DonationsComponentProps = {
   setProduct: (value: string) => void;
   setQuantity: (value: string) => void;
   setExpirationDate: (value: string) => void;
+  setStatus: (value: "available" | "delivered" | "pending") => void;
 };
 
 function DonationsComponent({
@@ -66,6 +68,7 @@ function DonationsComponent({
   product,
   quantity,
   expirationDate,
+  status,
   onOpen,
   onClose,
   onSave,
@@ -77,6 +80,7 @@ function DonationsComponent({
   setProduct,
   setQuantity,
   setExpirationDate,
+  setStatus,
 }: DonationsComponentProps) {
   return (
     <LayoutComponent>
@@ -108,6 +112,9 @@ function DonationsComponent({
               <TableCell>Producto</TableCell>
               <TableCell>Cantidad</TableCell>
               <TableCell>Vencimiento</TableCell>
+              
+              <TableCell>Status</TableCell>
+
                 <TableCell>Acciones</TableCell>
 
             </TableRow>
@@ -115,11 +122,11 @@ function DonationsComponent({
 
           <TableBody>
             {donations.map((donation) => (
-              <TableRow key={donation.id}>
-                <TableCell>
-                  {donation.donorName}
+              <TableRow key={donation._id}>
+             
+               <TableCell>
+                  {donors.find((donor) => donor._id === donation.donorId)?.name || "Desconocido"}
                 </TableCell>
-
                 <TableCell>
                   {donation.product}
                 </TableCell>
@@ -129,7 +136,10 @@ function DonationsComponent({
                 </TableCell>
 
                 <TableCell>
-                  {donation.expirationDate}
+                  {donation.expirationDate.slice(0, 10)}
+                </TableCell>
+                <TableCell>
+                  {donation.status === "available" ? "Disponible" : donation.status === "delivered" ? "Entregado" : "Pendiente"}
                 </TableCell>
 
                   <TableCell>
@@ -146,7 +156,7 @@ function DonationsComponent({
                     variant="outlined"
                     color="error"
                     size="small"
-                    onClick={() => onOpenDelete(donation.id)}
+                    onClick={() => onOpenDelete(donation._id)}
                   >
                     Eliminar
                   </Button>
@@ -190,14 +200,34 @@ function DonationsComponent({
               >
                 {donors.map((donor) => (
                   <MenuItem
-                    key={donor.id}
-                    value={donor.id}
+                    key={donor._id}
+                    value={donor._id}
                   >
                     {donor.name}
                   </MenuItem>
                 ))}
               </Select>
             </FormControl>
+
+          <FormControl fullWidth>
+              <InputLabel>
+                Status
+              </InputLabel>
+
+              <Select
+                value={donations.find((donation) => donation._id === donorId)?.status || status}
+                label="Status"
+                onChange={(e) =>
+                  setStatus(e.target.value)
+                }
+              >
+                <MenuItem value="available">Disponible</MenuItem>
+                <MenuItem value="delivered">Entregado</MenuItem>
+                <MenuItem value="pending">Pendiente</MenuItem>
+              </Select>
+            </FormControl>
+
+
 
             <TextField
               label="Producto"
@@ -217,13 +247,14 @@ function DonationsComponent({
               }
               fullWidth
             />
+            
 
            <TextField
                 label="Fecha de vencimiento"
                 type="date"
                 value={expirationDate}
                 onChange={(e) =>
-                  setExpirationDate(e.target.value)
+                  setExpirationDate(e.target.value.slice(0, 10))
                 }
                 slotProps={{
                   inputLabel: {

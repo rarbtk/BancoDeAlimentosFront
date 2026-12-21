@@ -1,41 +1,61 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import DonationsComponent from "../components/DonationsComponent";
-import type { Donation } from "../types/Donation";
+import { DonorsService, type IDonor } from "../services/donors.service";
+import { AuthService } from "../services/auth.service";
+import { donationsService, type CreateDonation, type IDonations } from "../services/donations.service";
 
 function DonationsContainer() {
-  const [donations, setDonations] = useState<Donation[]>([
-    {
-      id: "1",
-      donorId: "1",
-      donorName: "Supermercado Norte",
-      product: "Arroz",
-      quantity: 50,
-      expirationDate: "2027-03-10",
-    },
-    {
-      id: "2",
-      donorId: "2",
-      donorName: "Juan Pérez",
-      product: "Leche",
-      quantity: 20,
-      expirationDate: "2026-12-15",
-    },
-  ]);
+  const [donations, setDonations] = useState<IDonations[]>([]);
+  const [donors,setDonors] =useState<IDonor[]>([]);
 
-  const donors = [
-    { id: "1", name: "Supermercado Norte" },
-    { id: "2", name: "Juan Pérez" },
-  ];
 
   const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
-
+  const [status, setStatus] = useState<IDonations["status"]>("available");
   const [donorId, setDonorId] = useState("");
   const [product, setProduct] = useState("");
   const [quantity, setQuantity] = useState("");
   const [expirationDate, setExpirationDate] = useState("");
+
+  const loadDonorsAndDonations = async (): Promise<void> => {
+      try {
+        setLoading(true);
+        setError(null);
+
+        const token = AuthService.getToken();
+
+        if (!token) {
+          throw new Error("No se encontró el token de autenticación");
+        }
+
+      const [donorsData, donationsData] = await Promise.all([
+            DonorsService.getAll(token),
+            donationsService.getAll(token),
+          ]);
+
+          setDonors(donorsData);
+          setDonations(donationsData);
+
+
+}catch (error) {
+        if (error instanceof Error) {
+          setError(error.message);
+        } else {
+          alert(error);
+          setError("Ocurrió un error desconocido");
+        }
+  
+  
+  };
+ }
+
+  useEffect(() => {
+          void loadDonorsAndDonations();
+  }, []);
 
   const resetForm = () => {
     setDonorId("");
@@ -55,76 +75,106 @@ function DonationsContainer() {
     setOpen(false);
   };
 
-  const handleEdit = (donation: Donation) => {
-    setEditingId(donation.id);
+  const handleEdit = (donation: IDonations) => {
+    setEditingId(donation._id);
     setDonorId(donation.donorId);
     setProduct(donation.product);
     setQuantity(donation.quantity.toString());
-    setExpirationDate(donation.expirationDate);
-
+    setExpirationDate(donation.expirationDate.slice(0, 10));
     setOpen(true);
   };
 
-  const handleAddDonation = () => {
-    if (!donorId || !product || !quantity || !expirationDate) {
+  const handleAddDonation = async(): Promise<void> => {
+
+try{ 
+  if (!donorId || !product || !quantity || !expirationDate) {
       alert("Complete todos los campos");
       return;
     }
 
     const selectedDonor = donors.find(
-      (donor) => donor.id === donorId
-    );
+      (donor) => donor._id === donorId
+    );  
 
     if (!selectedDonor) return;
 
-    const newDonation: Donation = {
-      id: Date.now().toString(),
+    const newDonation: CreateDonation = {
       donorId,
-      donorName: selectedDonor.name,
       product,
       quantity: Number(quantity),
+      status: "available",
       expirationDate,
     };
 
-    setDonations((currentDonations) => [
-      ...currentDonations,
-      newDonation,
-    ]);
+    try {
+      const token = AuthService.getToken();
+      if (!token) {
+        throw new Error("No se encontró el token de autenticación");
+      }
+      await donationsService.create(newDonation, token);
 
-    resetForm();
-    setOpen(false);
+      handleClose();
+      await loadDonorsAndDonations();
+
+    } catch (error) {
+      alert(error);
+      if (error instanceof Error) {
+        setError(error.message);
+      } else {
+        setError("Ocurrió un error desconocido");
+      }
+    }}catch (error) {
+        alert(error);
+
+}
+
+   
   };
 
-  const handleUpdateDonation = () => {
-    if (!donorId || !product || !quantity || !expirationDate) {
+
+  const handleUpdateDonation =async (): Promise<void> => {
+
+    try{
+if (!donorId || !product || !quantity || !expirationDate) {
       alert("Complete todos los campos");
       return;
     }
 
     const selectedDonor = donors.find(
-      (donor) => donor.id === donorId
+      (donor) => donor._id === donorId
     );
 
     if (!selectedDonor) return;
+  
+    const token = AuthService.getToken();
+    if (!token) {
+      throw new Error("No se encontró el token de autenticación");
+    }
 
-    setDonations((currentDonations) =>
-      currentDonations.map((donation) =>
-        donation.id === editingId
-          ? {
-              ...donation,
-              donorId,
-              donorName: selectedDonor.name,
-              product,
-              quantity: Number(quantity),
-              expirationDate,
-            }
-          : donation
-      )
-    );
+  await donationsService.update(editingId!, {
+      donorId,
+      status,
+      product,
+      quantity: Number(quantity),
+      expirationDate,
+    }, token);
+
 
     resetForm();
     setOpen(false);
+    handleClose();
+
+   void loadDonorsAndDonations();
+    }catch (error) {
+      alert(error);
+    }
+
+    
+
   };
+
+
+  
 
   const handleSave = () => {
     if (editingId) {
@@ -142,16 +192,19 @@ function DonationsContainer() {
     setDeleteId(null);
   };
 
-  const handleConfirmDelete = () => {
+  const handleConfirmDelete = async():Promise<void>=> {
     if (!deleteId) return;
 
+  
+    await donationsService.delete(deleteId, AuthService.getToken() || "");
     setDonations((currentDonations) =>
       currentDonations.filter(
-        (donation) => donation.id !== deleteId
+        (donation) => donation._id !== deleteId
       )
     );
+    setDeleteId(deleteId);
+    handleCloseDelete();
 
-    setDeleteId(null);
   };
 
   return (
@@ -165,6 +218,7 @@ function DonationsContainer() {
       product={product}
       quantity={quantity}
       expirationDate={expirationDate}
+      status={status}
       onOpen={handleOpen}
       onClose={handleClose}
       onSave={handleSave}
@@ -176,8 +230,9 @@ function DonationsContainer() {
       setProduct={setProduct}
       setQuantity={setQuantity}
       setExpirationDate={setExpirationDate}
+      setStatus={setStatus}
     />
   );
 }
-
+  
 export default DonationsContainer;

@@ -13,8 +13,7 @@ export interface IOrganization {
   updatedAt?: string;
 }
 
-export type CreateOrganization = Omit<
-  IOrganization,
+export type CreateOrganization = Omit<IOrganization,
   "_id" | "createdAt" | "updatedAt"
 >;
 
