@@ -10,8 +10,8 @@ function DonationsContainer() {
 
 
   const [open, setOpen] = useState(false);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string | null>(null);
+  const [, setLoading] = useState<boolean>(false);
+  const [, setError] = useState<string | null>(null);
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
@@ -23,6 +23,7 @@ function DonationsContainer() {
 
   const loadDonorsAndDonations = async (): Promise<void> => {
       try {
+        
         setLoading(true);
         setError(null);
 
